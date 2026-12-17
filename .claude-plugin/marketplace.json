@@ -34,6 +34,11 @@
       "name": "asf-it-operations",
       "source": "./it/operations",
       "description": "System administrator, network engineer and database administrator roles for running servers, appliances, DNS, proxies, tunnels and databases."
+    },
+    {
+      "name": "asf-general-modes",
+      "source": "./general/modes",
+      "description": "Output modes that change how the agent writes, in any role. First mode: i-have-adhd (lead with the next action, numbered steps, state line, time estimates, visible wins)."
     }
   ]
 }

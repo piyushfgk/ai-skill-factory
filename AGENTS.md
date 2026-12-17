@@ -20,9 +20,23 @@ These rules apply to anyone, human or agent, who adds or edits a skill.
 
 Every bundle must be listed in `.claude-plugin/marketplace.json` at the repo root.
 
+### Output modes (`general/modes/`)
+
+A **mode** changes how the agent writes for one reader, in any role, and stays
+on until the user turns it off (for example `i-have-adhd`). Modes are not
+roles, so a few rules differ:
+
+- set `metadata.kind: "mode"` and keep the skill in `general/modes/skills/`;
+- the name is the command the user types, so it does **not** take the `asf-`
+  prefix (rule 1); pick a name unlikely to clash with other skills;
+- no `metadata.roles`, `presets: "none"` (never part of a kickoff team), no
+  "Safety tiers" section (a mode runs nothing);
+- a mode never removes a role skill's warnings or approval steps.
+
 ## Hard rules
 
 1. **Prefix.** Every skill name starts with `asf-` (AI Skill Factory), e.g. `asf-devops-engineer`.
+   Output modes are the one exception (see above).
 2. **Name = folder.** `name` in the frontmatter must equal the skill's folder name:
    lowercase `a-z`, `0-9` and single hyphens, at most 64 characters.
 3. **At most two roles per skill.** List them in `metadata.roles` as a

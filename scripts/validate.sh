@@ -28,17 +28,24 @@ while IFS= read -r skill_md; do
   name="$(fm "$skill_md" name)"
   desc="$(fm "$skill_md" description)"
   roles="$(fm "$skill_md" roles)"
+  kind="$(fm "$skill_md" kind)"   # "mode": an output mode, not a role (see AGENTS.md)
 
   [[ -n "$name" ]] || err "missing name"
   [[ "$name" == "$folder" ]] || err "name '$name' must equal folder '$folder'"
   [[ "$name" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || err "name must be lowercase a-z, 0-9 and single hyphens"
   (( ${#name} <= 64 )) || err "name longer than 64 characters"
-  [[ "$name" == asf-* ]] || err "name must start with asf-"
+  if [[ "$kind" == "mode" ]]; then
+    [[ "$dir" == */general/modes/skills/* ]] || err "kind: mode skills live in general/modes/"
+  else
+    [[ "$name" == asf-* ]] || err "name must start with asf-"
+  fi
 
   [[ -n "$desc" ]] || err "missing description"
   (( ${#desc} <= 1024 )) || err "description is ${#desc} characters (max 1024)"
 
-  if [[ -z "$roles" ]]; then err "metadata.roles is missing"
+  if [[ "$kind" == "mode" ]]; then
+    [[ -z "$roles" ]] || err "a mode has no metadata.roles"
+  elif [[ -z "$roles" ]]; then err "metadata.roles is missing"
   else
     n=$(awk -F',' '{print NF}' <<<"$roles")
     (( n <= 2 )) || err "metadata.roles lists $n roles (max 2): $roles"
@@ -52,6 +59,8 @@ while IFS= read -r skill_md; do
     [[ "$v" =~ ^(all|discover|design|build|launch|operate)$ ]] || err "metadata.phase has unknown value '$v'"
   done; fi
   if [[ -z "$presets" ]]; then err "metadata.presets is missing"
+  elif [[ "$kind" == "mode" ]]; then
+    [[ "$presets" == "none" ]] || err "a mode's metadata.presets must be 'none' (modes are never part of a team)"
   else for v in ${presets//,/ }; do
     [[ "$v" =~ ^(core|solo|small|medium|large)$ ]] || err "metadata.presets has unknown value '$v'"
   done; fi
@@ -61,7 +70,7 @@ while IFS= read -r skill_md; do
         | grep -vxE 'name|description|license|compatibility|metadata' || true)
   [[ -z "$bad" ]] || err "non-portable frontmatter keys: ${bad//$'\n'/ }"
 
-  grep -q '^## Safety tiers' "$skill_md" || err "missing a '## Safety tiers' section (see templates/SKILL.template.md)"
+  [[ "$kind" == "mode" ]] || grep -q '^## Safety tiers' "$skill_md" || err "missing a '## Safety tiers' section (see templates/SKILL.template.md)"
 
   lines=$(wc -l < "$skill_md")
   (( lines < 500 )) || err "SKILL.md has $lines lines (keep under 500; move detail to references/)"

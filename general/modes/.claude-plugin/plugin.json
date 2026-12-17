@@ -1,0 +1,16 @@
+{
+  "name": "asf-general-modes",
+  "version": "0.1.0",
+  "description": "Output modes that change how the agent writes for one reader, in any role. First mode: i-have-adhd.",
+  "license": "GPL-3.0-only",
+  "keywords": [
+    "agent-skills",
+    "modes",
+    "adhd",
+    "accessibility",
+    "focus"
+  ],
+  "author": {
+    "name": "Piyush Sachan"
+  }
+}

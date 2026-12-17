@@ -81,6 +81,20 @@ tokens and compete. A small, recorded, per-project team avoids both.
 | `it/delivery` | [`asf-technical-writer`](it/delivery/skills/asf-technical-writer/SKILL.md) | Technical writer, documentation engineer | READMEs, runbooks, hand-off and verification notes, release notes |
 | `it/growth` | [`asf-seo-specialist`](it/growth/skills/asf-seo-specialist/SKILL.md) | SEO specialist, web analytics specialist | technical SEO, keywords, search console, analytics and consent |
 
+### Output modes
+
+Modes change **how** the agent writes, whatever role it is in, and stay on for
+the whole session until you turn them off.
+
+| Bundle | Mode | Turn on | Turn off | What it does |
+|---|---|---|---|---|
+| `general/modes` | [`i-have-adhd`](general/modes/skills/i-have-adhd/SKILL.md) | `/i-have-adhd` (Codex: `$i-have-adhd`) | `stop adhd mode` | leads with the next action, numbers steps, restates state each turn, parks tangents, gives specific time estimates, makes wins visible |
+
+Modes keep their short names (no `asf-` prefix) so the command is easy to
+type. In Claude Code, `install.sh` puts them in `~/.claude/skills/`, where
+`/i-have-adhd` works as is; installed as a plugin it is namespaced as
+`/asf-general-modes:i-have-adhd`.
+
 The full catalog, with each skill's phase, presets and signals, is in
 [`asf-project-kickoff/references/catalog.md`](it/delivery/skills/asf-project-kickoff/references/catalog.md).
 
@@ -128,6 +142,7 @@ it, run the roles roughly in this order: `asf-product-manager` → `asf-cto` →
 /plugin install asf-it-design@ai-skill-factory
 /plugin install asf-it-growth@ai-skill-factory
 /plugin install asf-it-operations@ai-skill-factory
+/plugin install asf-general-modes@ai-skill-factory    # output modes such as i-have-adhd
 ```
 
 Plugins install whole bundles. To install only the skills your project's team
@@ -144,6 +159,7 @@ cd ai-skill-factory
 ./scripts/install.sh                     # all skills, for Claude Code + Codex + Gemini
 ./scripts/install.sh --agent agents      # only ~/.agents/skills (Codex, Gemini)
 ./scripts/install.sh asf-cto asf-devops-engineer   # just some skills
+./scripts/install.sh i-have-adhd                   # an output mode, for every project
 ./scripts/install.sh --project ~/code/my-app       # into one project instead of $HOME
 ./scripts/install.sh --list
 
@@ -201,6 +217,7 @@ scripts/validate.sh                 # check every skill against the spec and rep
 scripts/check_content.py            # block real IPs, emails, key paths, tokens; parse frontmatter as YAML
 scripts/check_routing.py            # routing tests: made-up briefs must pull in the right skills
 tests/routing/*.md                  # the made-up briefs and the skills each should and should not pull in
+general/modes/skills/<mode>/        # output modes (no asf- prefix), plugin asf-general-modes
 it/<discipline>/                    # a bundle, also a Claude Code plugin
   .claude-plugin/plugin.json
   skills/asf-<role>/SKILL.md

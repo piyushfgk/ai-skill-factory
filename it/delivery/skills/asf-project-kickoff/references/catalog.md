@@ -7,10 +7,13 @@ skills: **Signals** are needs that pull a skill in, **Presets** are the team
 sizes that include it by default, **Phase** says when it is active.
 
 Presets: `core` (always installed), `solo`, `small`, `medium`, `large`.
+`none` marks an output mode (`general/modes`): never part of a team; mention it
+only when the user asks for that way of writing, and they install it themselves.
 Phases: `all`, `discover`, `design`, `build`, `launch`, `operate`.
 
 | Skill | Bundle | Roles | Phase | Presets | Signals |
 |---|---|---|---|---|---|
+| `i-have-adhd` | `general/modes` | output mode | all | none | adhd, i have adhd, adhd mode, focus mode, adhd-friendly |
 | `asf-agent-orchestrator` | `it/delivery` | ai-delivery-lead, agent-operations-engineer | build, launch | medium, large | multi-agent, sub-agents, worker agents, parallel agents, orchestrate, orchestration, lead agent, delegate, agent team, briefs, hand-off, review gate, swarm, fan out |
 | `asf-project-kickoff` | `it/delivery` | delivery-lead, engagement-manager | all | core | new project, existing project, existing codebase, adopt, brief, kickoff, which skills, team, roles, preset, small team, large team, phase, goal, companion skills, vendor skills |
 | `asf-project-setup` | `it/delivery` | developer-experience-engineer, agent-platform-engineer | all | core | agent setup, mcp, cli, github, tracker, jira, linear, token cost, context, model choice, handoff, tools to install, secrets, agent platform, companion skills, vendor skills, vendor plugin |

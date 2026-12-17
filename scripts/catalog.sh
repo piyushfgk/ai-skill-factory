@@ -32,6 +32,8 @@ skills: **Signals** are needs that pull a skill in, **Presets** are the team
 sizes that include it by default, **Phase** says when it is active.
 
 Presets: `core` (always installed), `solo`, `small`, `medium`, `large`.
+`none` marks an output mode (`general/modes`): never part of a team; mention it
+only when the user asks for that way of writing, and they install it themselves.
 Phases: `all`, `discover`, `design`, `build`, `launch`, `operate`.
 
 | Skill | Bundle | Roles | Phase | Presets | Signals |
@@ -41,7 +43,7 @@ EOF
     dir="$(dirname "$md")"; rel="${dir#"$REPO_ROOT"/}"; bundle="${rel%%/skills/*}"
     # shellcheck disable=SC2016  # backticks are Markdown, not command substitution
     printf '| `%s` | `%s` | %s | %s | %s | %s |\n' \
-      "$(fm "$md" name)" "$bundle" "$(fm "$md" roles)" "$(fm "$md" phase)" \
+      "$(fm "$md" name)" "$bundle" "$(r="$(fm "$md" roles)"; echo "${r:-output mode}")" "$(fm "$md" phase)" \
       "$(fm "$md" presets)" "$(fm "$md" signals)"
   done < <(find "$REPO_ROOT" -path "$REPO_ROOT/.git" -prune -o -path '*/skills/*/SKILL.md' -print | sort)
 
